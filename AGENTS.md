@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+- Public content routes use the shared KisanWorkspace and route-specific metadata; authenticated actions are gated inline so visitors can browse without redirect loops.
+- FarmProvider owns the sole auth-state listener; private records use user-scoped database policies and cached queries to avoid cross-account access.
+- Booking state transitions run through the database update_booking function, not direct client updates, to enforce participant permissions and state order.
+- AI requests use authenticated TanStack server functions and the Lovable AI Gateway SDK so credentials and agricultural safety prompts remain server-side.
